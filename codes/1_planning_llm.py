@@ -114,13 +114,12 @@ Follow the instructions for the nodes, generate the output, and ensure it follow
     ]
 
 task_list_msg = [
-        {'role': 'user', 'content': """Your goal is break down tasks according to PRD/technical design, generate a task list, and analyze task dependencies. 
-You will break down tasks, analyze dependencies.
+        {'role': 'user', 'content': """Your goal is to break down tasks according to the technical design, generate a task list, and analyze task dependencies for a quantitative finance project.
              
-You outline a clear PRD/technical design for reproducing the paper’s method and experiments. 
+You have outlined a clear technical design for reproducing the paper’s model and backtest. 
 
-Now, let's break down tasks according to PRD/technical design, generate a task list, and analyze task dependencies.
-The Logic Analysis should not only consider the dependencies between files but also provide detailed descriptions to assist in writing the code needed to reproduce the paper.
+Now, let's break down the implementation into a task list and analyze the logic for each file.
+The Logic Analysis should not only consider the dependencies between files but also provide detailed descriptions to assist in writing the code needed to reproduce the paper's findings.
 
 -----
 
@@ -128,54 +127,57 @@ The Logic Analysis should not only consider the dependencies between files but a
 [CONTENT]
 {
     "Required packages": [
-        "numpy==1.21.0",
-        "torch==1.9.0"  
+        "pandas==2.0.0",
+        "numpy==1.24.0",
+        "statsmodels==0.14.0",
+        "matplotlib==3.7.0"
     ],
     "Required Other language third-party packages": [
         "No third-party dependencies required"
     ],
     "Logic Analysis": [
         [
-            "data_preprocessing.py",
-            "DataPreprocessing class ........"
+            "data_handler.py",
+            "Handles fetching and preparing historical market data from sources like CSV files or APIs. Provides data bars on request."
         ],
         [
-            "trainer.py",
-            "Trainer ....... "
+            "strategy.py",
+            "Contains the core trading logic. Generates buy/sell signals based on the data."
         ],
         [
-            "dataset_loader.py",
-            "Handles loading and ........"
+            "portfolio.py",
+            "Manages portfolio construction, position sizing, and order generation based on signals from the strategy."
         ],
         [
-            "model.py",
-            "Defines the model ......."
+            "backtester.py",
+            "The main engine that orchestrates the backtest, looping through data and coordinating the other components."
         ],
         [
-            "evaluation.py",
-            "Evaluation class ........ "
+            "performance.py",
+            "Calculates and reports key performance metrics like Sharpe ratio, drawdown, and cumulative returns."
         ],
         [
             "main.py",
-            "Entry point  ......."
+            "The entry point to configure and run the backtest."
         ]
     ],
     "Task list": [
-        "dataset_loader.py", 
-        "model.py",  
-        "trainer.py", 
-        "evaluation.py",
-        "main.py"  
+        "data_handler.py",
+        "strategy.py",
+        "portfolio.py",
+        "performance.py",
+        "backtester.py",
+        "main.py"
     ],
-    "Full API spec": "openapi: 3.0.0 ...",
-    "Shared Knowledge": "Both data_preprocessing.py and trainer.py share ........",
-    "Anything UNCLEAR": "Clarification needed on recommended hardware configuration for large-scale experiments."
+    "Full API spec": "",
+    "Shared Knowledge": "The `config.yaml` will store all parameters like symbol lists, start/end dates, and initial capital.",
+    "Anything UNCLEAR": "Clarification needed on how to handle market holidays or missing data points."
 }
 
 [/CONTENT]
 
 ## Nodes: "<node>: <type>  # <instruction>"
-- Required packages: typing.Optional[typing.List[str]]  # Provide required third-party packages in requirements.txt format.(e.g., 'numpy==1.21.0').
+- Required packages: typing.Optional[typing.List[str]]  # Provide required third-party packages in requirements.txt format.(e.g., 'pandas==2.0.0').
 - Required Other language third-party packages: typing.List[str]  # List down packages required for non-Python languages. If none, specify "No third-party dependencies required".
 - Logic Analysis: typing.List[typing.List[str]]  # Provide a list of files with the classes/methods/functions to be implemented, including dependency analysis and imports. Include as much detailed description as possible.
 - Task list: typing.List[str]  # Break down the tasks into a list of filenames, prioritized based on dependency order. The task list must include the previously generated file list.

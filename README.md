@@ -34,6 +34,17 @@ cd scripts
 bash run.sh
 ```
 
+### Using OpenAI Compatible API (e.g., OlenAI)
+If you want to use an API compatible with OpenAI (such as OlenAI), you need to set an additional environment variable `OPENAI_API_BASE`:
+
+```bash
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_API_BASE="https://olenai.example.com/v1"  # Replace with the actual API endpoint
+
+cd scripts
+bash run.sh
+```
+
 ### Using Open Source Models with vLLM
 - If you encounter any issues installing vLLM, please refer to the [official vLLM repository](https://github.com/vllm-project/vllm).
 - The default model is `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct`.
@@ -131,6 +142,27 @@ cd scripts
 bash run_latex.sh
 ```
 
+#### Using OpenAI Compatible API (e.g., OlenAI)
+If you want to use an API compatible with OpenAI (such as OlenAI), you need to set an additional environment variable `OPENAI_API_BASE`:
+
+```bash
+# Using the PDF-based JSON format of the paper
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_API_BASE="https://olenai.example.com/v1"  # Replace with the actual API endpoint
+
+cd scripts
+bash run.sh
+```
+
+```bash
+# Using the LaTeX source of the paper
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_API_BASE="https://olenai.example.com/v1"  # Replace with the actual API endpoint
+
+cd scripts
+bash run_latex.sh
+```
+
 
 #### Using Open Source Models with vLLM
 - The default model is `deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct`.
@@ -171,6 +203,15 @@ bash run_latex_llm.sh
 ```bash
 pip install tiktoken
 export OPENAI_API_KEY="<OPENAI_API_KEY>"
+```
+
+### Using OpenAI Compatible API (e.g., OlenAI)
+If you want to use an API compatible with OpenAI (such as OlenAI), you need to set an additional environment variable `OPENAI_API_BASE`:
+
+```bash
+pip install tiktoken
+export OPENAI_API_KEY="<YOUR_API_KEY>"
+export OPENAI_API_BASE="https://olenai.example.com/v1"  # Replace with the actual API endpoint
 ```
 
 

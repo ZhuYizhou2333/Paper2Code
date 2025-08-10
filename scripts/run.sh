@@ -1,6 +1,8 @@
 # export OPENAI_API_KEY=""
 
-GPT_VERSION="o3-mini"
+conda activate python312
+
+GPT_VERSION="qwen3-coder-plus"
 
 PAPER_NAME="Transformer"
 PDF_PATH="../examples/Transformer.pdf" # .pdf

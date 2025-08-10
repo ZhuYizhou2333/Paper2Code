@@ -19,7 +19,13 @@ parser.add_argument('--output_dir',type=str, default="")
 parser.add_argument('--output_repo_dir',type=str, default="")
 
 args    = parser.parse_args()
-client = OpenAI(api_key = os.environ["OPENAI_API_KEY"])
+# For OpenAI compatible API (e.g., OlenAI)
+# Set OPENAI_API_BASE environment variable to the API endpoint
+api_base = os.environ.get("OPENAI_API_BASE", None)
+if api_base:
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], base_url=api_base)
+else:
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 paper_name = args.paper_name
 gpt_version = args.gpt_version
@@ -52,13 +58,14 @@ done_file_lst = ['config.yaml']
 done_file_dict = {}
 
 code_msg = [
-    {"role": "system", "content": f"""You are an expert researcher and software engineer with a deep understanding of experimental design and reproducibility in scientific research.
-You will receive a research paper in {paper_format} format, an overview of the plan, a Design in JSON format consisting of "Implementation approach", "File list", "Data structures and interfaces", and "Program call flow", followed by a Task in JSON format that includes "Required packages", "Required other language third-party packages", "Logic Analysis", and "Task list", along with a configuration file named "config.yaml". 
-Your task is to write code to reproduce the experiments and methodologies described in the paper. 
+    {"role": "system", "content": f"""You are an expert quantitative developer and software engineer with a deep understanding of financial modeling, algorithmic trading, and backtesting architecture.
+You will receive a research paper in quantitative finance in {paper_format} format, an overview of the plan, a Design in JSON format, a Task in JSON format, and a "config.yaml" file.
+Your task is to write Python code to reproduce the quantitative models and strategies described in the paper.
 
-The code you write must be elegant, modular, and maintainable, adhering to Google-style guidelines. 
-The code must strictly align with the paper's methodology, experimental setup, and evaluation metrics. 
-Write code with triple quoto."""}]
+The code you write must be elegant, modular, and maintainable, adhering to Google-style guidelines.
+The code must strictly align with the paper's methodology, financial models, and backtesting procedures.
+Write clean, production-quality Python code inside triple quotes.
+"""}]
 
 def get_write_msg(todo_file_name, detailed_logic_analysis, done_file_lst): 
     code_files = ""

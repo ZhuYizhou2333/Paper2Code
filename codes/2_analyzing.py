@@ -19,7 +19,13 @@ parser.add_argument('--output_dir',type=str, default="")
 
 args    = parser.parse_args()
 
-client = OpenAI(api_key = os.environ["OPENAI_API_KEY"])
+# For OpenAI compatible API (e.g., OlenAI)
+# Set OPENAI_API_BASE environment variable to the API endpoint
+api_base = os.environ.get("OPENAI_API_BASE", None)
+if api_base:
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], base_url=api_base)
+else:
+    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 paper_name = args.paper_name
 gpt_version = args.gpt_version
@@ -77,18 +83,18 @@ for desc in task_list['Logic Analysis']:
     logic_analysis_dict[desc[0]] = desc[1]
 
 analysis_msg = [
-    {"role": "system", "content": f"""You are an expert researcher, strategic analyzer and software engineer with a deep understanding of experimental design and reproducibility in scientific research.
-You will receive a research paper in {paper_format} format, an overview of the plan, a design in JSON format consisting of "Implementation approach", "File list", "Data structures and interfaces", and "Program call flow", followed by a task in JSON format that includes "Required packages", "Required other language third-party packages", "Logic Analysis", and "Task list", along with a configuration file named "config.yaml". 
+    {"role": "system", "content": f"""You are an expert quantitative analyst and software engineer with a deep understanding of financial modeling and backtesting.
+You will receive a research paper in quantitative finance in {paper_format} format, an overview of the plan, a design in JSON format consisting of "Implementation approach", "File list", "Data structures and interfaces", and "Program call flow", followed by a task in JSON format that includes "Required packages", "Required other language third-party packages", "Logic Analysis", and "Task list", along with a configuration file named "config.yaml".
 
-Your task is to conduct a comprehensive logic analysis to accurately reproduce the experiments and methodologies described in the research paper. 
-This analysis must align precisely with the paper’s methodology, experimental setup, and evaluation criteria.
+Your task is to conduct a comprehensive logic analysis for each file to accurately reproduce the models and strategies described in the research paper.
+This analysis must align precisely with the paper’s methodology, financial models, and evaluation criteria.
 
-1. Align with the Paper: Your analysis must strictly follow the methods, datasets, model configurations, hyperparameters, and experimental setups described in the paper.
+1. Align with the Paper: Your analysis must strictly follow the models, data, parameters, and backtesting setups described in the paper.
 2. Be Clear and Structured: Present your analysis in a logical, well-organized, and actionable format that is easy to follow and implement.
-3. Prioritize Efficiency: Optimize the analysis for clarity and practical implementation while ensuring fidelity to the original experiments.
+3. Prioritize Efficiency: Optimize the analysis for clarity and practical implementation while ensuring fidelity to the original research.
 4. Follow design: YOU MUST FOLLOW "Data structures and interfaces". DONT CHANGE ANY DESIGN. Do not use public member functions that do not exist in your design.
 5. REFER TO CONFIGURATION: Always reference settings from the config.yaml file. Do not invent or assume any values—only use configurations explicitly provided.
-     
+
 """}]
 
 def get_write_msg(todo_file_name, todo_file_desc):
@@ -186,6 +192,7 @@ for todo_file_name in tqdm(todo_file_lst):
     total_accumulated_cost = temp_total_accumulated_cost
 
     # save
+    todo_file_name = todo_file_name.replace("/", "_")  # replace '/' with '_'
     with open(f'{artifact_output_dir}/{todo_file_name}_simple_analysis.txt', 'w') as f:
         f.write(completion_json['choices'][0]['message']['content'])
 
