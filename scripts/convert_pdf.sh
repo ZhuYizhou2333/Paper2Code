@@ -2,6 +2,14 @@
 # Convert PDF to JSON using s2orc-doc2json
 # Usage: bash convert_pdf.sh <path_to_pdf> [output_name]
 
+# Set up Java environment if needed
+if ! command -v java &> /dev/null; then
+    if [ -d "/usr/home/yzzhu/jdk-11" ]; then
+        export JAVA_HOME=/usr/home/yzzhu/jdk-11
+        export PATH=$JAVA_HOME/bin:$PATH
+    fi
+fi
+
 if [ $# -eq 0 ]; then
     echo "❌ Error: Please provide a PDF file path"
     echo "📖 Usage: bash convert_pdf.sh <path_to_pdf> [output_name]"
